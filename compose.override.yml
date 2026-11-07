@@ -1,0 +1,114 @@
+services:
+
+  front:
+    image: registry.blackdigital.fr/bd2-front-dev
+    build:
+      target: 'develop-stage'
+    volumes:
+      - ./front:/app
+    command:
+      [
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "80",
+        "--host"
+      ]
+    labels:
+      - "traefik.http.services.bd-front.loadbalancer.server.port=80"
+
+  back:
+    volumes:
+      - ./back:/usr/src/app
+    command: npm run dev
+
+  reverse-proxy:
+    image: traefik:v2.11
+    ports:
+      - "80:80"
+      - "8080:8080"
+      - "443:443"
+    environment:
+      - "TZ=Europe/Paris"
+    command:
+      - --log.level=DEBUG
+      - --api.dashboard=true
+      - --entryPoints.web.address=:80
+      - --entryPoints.web.http.redirections.entryPoint.to=websecure
+      - --entryPoints.web.http.redirections.entryPoint.scheme=https
+      - --entryPoints.web.http.redirections.entryPoint.permanent=true
+      - --entryPoints.websecure.address=:443
+      - --entryPoints.websecure.http.tls=true
+      - --entryPoints.websecure.http.tls.certResolver=default
+      - --accessLog.filePath=/var/log/traefik/access.log
+      - --accessLog.fields.defaultMode=keep
+      - --accesslog.fields.names.StartUTC=drop
+      - --accessLog.fields.headers.defaultMode=keep
+      - --providers.docker=true
+      - --providers.docker.watch=true
+      - --providers.docker.network=web
+      - --providers.docker.swarmMode=false
+      - --metrics.prometheus=true
+      - --certificatesResolvers.default=true
+      - --certificatesResolvers.default.acme.email=alban@blackdigital.fr
+      - --certificatesResolvers.default.acme.storage=/letsencrypt/acme.json
+      - --certificatesResolvers.default.acme.caServer=https://acme-staging.api.letsencrypt.org/directory
+      - --certificatesResolvers.default.acme.tlsChallenge=true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.dashboard.rule=Host(`fr1.blackdigital.localhost`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))"
+      - "traefik.http.routers.dashboard.entrypoints=websecure"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.middlewares=auth"
+      - "traefik.http.middlewares.auth.basicauth.users=alban:$$apr1$$ds3t2zxc$$87Z2tzBowzXluhh5wBHAi."
+      - "traefik.http.services.dashboard.loadbalancer.server.port=888"
+      - "traefik.http.routers.metrics.rule=Host(`fr1.blackdigital.localhost`) && PathPrefix(`/metrics`)"
+      - "traefik.http.routers.metrics.entrypoints=websecure"
+      - "traefik.http.routers.metrics.service=prometheus@internal"
+      - "traefik.http.routers.metrics.middlewares=auth"
+      - "traefik.http.services.metrics.loadbalancer.server.port=8082"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./letsencrypt:/letsencrypt
+      - traefik-log:/var/log/traefik
+    networks:
+      - web
+
+  # matomo-db:
+  #   image: mysql:latest
+  #   volumes:
+  #     - matomo-db:/var/lib/mysql
+  #   environment:
+  #     - "MYSQL_ROOT_PASSWORD=test"
+  #   networks:
+  #     - web
+  #   labels:
+  #     - "traefik.enable=false"
+
+  # matomo:
+  #   image: registry.blackdigital.fr/matomo
+  #   build: .
+  #   links:
+  #     - matomo-db
+  #   networks:
+  #     - web
+  #   environment:
+  #     - "TZ=Europe/Paris"
+  #     - "HOST=stats.blackdigital.localhost"
+  #     - "PROTOCOL=http"
+  #     - "WEBSITES=1|bd-front@docker|blackdigital.localhost"
+  #   labels:
+  #     - "traefik.enable=true"
+  #     - "traefik.http.routers.matomo.rule=Host(`stats.blackdigital.localhost`)"
+  #     - "traefik.http.routers.matomo.entrypoints=websecure"
+  #     - "traefik.http.services.matomo.loadbalancer.server.port=80"
+  #   volumes:
+  #     - traefik-log:/var/log/traefik:ro
+
+volumes:
+  matomo-db:
+    external: true
+  traefik-log:
+    external: true

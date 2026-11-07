@@ -1,0 +1,21 @@
+{
+	"email@all_rights_reserved": "Tous droits réservés.",
+	"email@body_description": "Nous préparons votre site web et vous enverrons un courriel contenant les informations d'accès dans les deux prochains jours ouvrables.",
+	"email@change_password": "Modifier le mot de passe",
+	"email@creative": "Modèle",
+	"email@domain_name": "Nom de domaine",
+	"email@greeting": "Bonjour %s",
+	"email@have_questions": "Vous avez des questions ou des commentaires ? Vous pouvez nous écrire à",
+	"email@header": "Nous avons bien reçu votre commande, merci !",
+	"email@subject": "Bonjour %s, votre commande est en cours de traitement",
+	"email@your_order_number": "Votre numéro de commande est",
+	"email@password_reset_body_description": "Quelqu'un a demandé récemment que le mot de passe soit réinitialisé. Si vous n'avez pas demandé ce changement, veuillez nous écrire immédiatement.",
+	"email@password_reset_header": "Changement de Mot de Passe",
+	"email@password_reset_subject": "Demande de changement de mot de passe",
+	"email@order_validated_subject": "Bonjour %s, votre commande est prête",
+	"email@order_validated_header": "Votre site web est disponible !",
+	"email@order_validated_body_description": "Votre commande est enfin prête, vous pouvez accéder a votre site et à votre interface d'administration.",
+	"email@user_created_subject": "Bonjour %s, bienvenue chez Black Digital",
+	"email@user_created_header": "Votre compte a été créé !",
+	"email@user_created_body_description": "Vous pouvez maintenant vous connecter pour accéder à votre tableau de bord afin de consulter les commandes et d'accéder au support."
+}

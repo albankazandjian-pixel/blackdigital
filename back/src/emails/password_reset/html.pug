@@ -1,0 +1,10 @@
+extends ../layout_external/layout.pug
+
+block header
+  | #{t('email@password_reset_header')}
+
+block body
+  | #{t('email@password_reset_body_description')}
+
+block order
+  a(class='cta' href=url) #{t('email@change_password')}

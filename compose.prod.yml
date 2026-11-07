@@ -1,0 +1,23 @@
+services:
+  front:
+    build:
+      target: 'production-stage'
+    labels:
+      - "traefik.http.routers.bd-front.rule=Host(`blackdigital.fr`) || Host(`www.blackdigital.fr`)"
+      - "traefik.http.routers.bd-front.middlewares=non-www-redirect"
+    deploy:
+      labels:
+        - "traefik.http.routers.bd-front.rule=Host(`blackdigital.fr`) || Host(`www.blackdigital.fr`)"
+        - "traefik.http.routers.bd-front.middlewares=non-www-redirect"
+  back:
+    environment:
+      - NODE_ENV=production
+    command: sh -c 'mv .env.production .env && npm run start'
+    labels:
+      - "traefik.http.routers.bd-back.rule=Host(`blackdigital.fr`) && PathPrefix(`/api`)"
+    deploy:
+      labels:
+        - "traefik.http.routers.bd-back.rule=Host(`blackdigital.fr`) && PathPrefix(`/api`)"
+networks:
+  web:
+    external: true

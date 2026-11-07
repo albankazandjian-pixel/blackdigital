@@ -1,0 +1,90 @@
+$menu-item-gap: 1rem;
+
+$breakpoint-mobile: 320px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1280px;
+
+$max-content-width: 1200px; //1344px;
+
+$white: #ffffff;
+$light-grey: #eeeeee;
+$grey: #dbdbdb;
+$dark-grey: #666666;
+
+$blue: var(--blue);
+$green: var(--green);
+$yellow: var(--yellow);
+$red: #c0392b;
+
+$primary: $blue;
+$error: $red;
+
+$scheme-main: var(--scheme-main);
+$scheme-main-bis: var(--scheme-main-bis);
+$scheme-main-ter: var(--scheme-main-ter);
+$scheme-invert: var(--scheme-invert);
+$scheme-invert-bis: var(--scheme-invert-bis);
+
+$info: $blue;
+
+$spacing-4: 4px;
+$spacing-8: 8px;
+$spacing-16: 16px;
+$spacing-24: 24px;
+$spacing-32: 32px;
+$spacing-64: 64px;
+$spacing-128: 128px;
+
+$size-4: 4px;
+$size-8: 8px;
+$size-12: 12px;
+$size-16: 16px;
+$size-32: 32px;
+$size-64: 64px;
+$size-128: 128px;
+
+$bold: 700;
+
+@mixin font-default() {
+  font-family: 'Roboto';
+}
+
+@mixin font-form-error() {
+  @include font-default;
+  color: $error;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@mixin font-header() {
+  @include font-default;
+  margin-bottom: $spacing-8;
+  font-family: 'Roboto';
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+@mixin font-subheader() {
+  @include font-default;
+  margin-bottom: $spacing-8;
+  font-family: 'Roboto';
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.8rem;
+}
+
+@mixin font-caption() {
+  @include font-default;
+  margin-bottom: $spacing-8;
+  font-family: 'Roboto';
+  font-size: 0.8rem;
+  line-height: 1rem;
+}
+
+@mixin box-shadow() {
+  box-shadow:
+    0 0.25em 0.5em -0.125em var(--shadow),
+    0 0 0 1px var(--shadow);
+  border-radius: 4px;
+}

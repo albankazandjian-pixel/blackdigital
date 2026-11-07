@@ -1,0 +1,21 @@
+{
+  "email@all_rights_reserved": "All rights reserved.",
+  "email@body_description": "We are preparing your website and send you an email containing access information in the next two business days.",
+  "email@change_password": "Change password",
+  "email@creative": "Creative",
+  "email@domain_name": "Domain name",
+  "email@greeting": "Hi %s",
+  "email@have_questions": "Have questions or feedback? You can write to us at",
+  "email@header": "We received your order, thank you!",
+  "email@subject": "Hi %s, your order is being prepared",
+  "email@your_order_number": "Your order number is",
+  "email@password_reset_body_description": "Someone recently requested that the password be reset. If you didn't request this change, please write to us immediately.",
+  "email@password_reset_header": "Password Reset",
+  "email@password_reset_subject": "Request to change your password",
+  "email@order_validated_subject": "Hi %s, your order is ready",
+  "email@order_validated_header": "Your website is available!",
+  "email@order_validated_body_description": "Your order is ready, you can access your website and administation dashboard.",
+  "email@user_created_subject": "Hi %s, welcome to Black Digital",
+  "email@user_created_header": "Your account has been created!",
+  "email@user_created_body_description": "You can now login to access your dashboard to review orders and access support"
+}

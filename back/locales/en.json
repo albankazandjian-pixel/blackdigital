@@ -1,0 +1,8 @@
+{
+  "email@password_reset_subject": "email@password_reset_subject",
+  "email@greeting": "email@greeting",
+  "email@password_reset_body_description": "email@password_reset_body_description",
+  "email@change_password": "email@change_password",
+  "email@have_questions": "email@have_questions",
+  "email@all_rights_reserved": "email@all_rights_reserved"
+}

@@ -1,0 +1,20 @@
+extends ../layout_external/layout.pug
+
+block header
+  | #{__('email@header')}
+
+block body
+  | #{__('email@body_description')}
+
+block order
+  div #{__('email@your_order_number')} 
+    b #{public_order_id}
+    | .
+  ul
+    li Plan: #{plan}
+    if template
+      li #{__('email@creative')}: #{template}
+    if domain 
+      li #{__('email@domain_name')}: #{domain}
+  hr
+  | Total: #{amount}

@@ -1,0 +1,79 @@
+<svg
+    version="1.1"
+    height="64"
+    viewBox="0 0 110.35 202.19"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="currentColor"
+>
+    <g transform="translate(-45.369 -24.113)">
+        <rect
+            x="46.539"
+            y="25.283"
+            width="108.01"
+            height="199.85"
+            ry="11.457"
+            fill="none"
+            stroke-width="4"
+        />
+        <path
+            fill="currentColor"
+            d="m77.358 25.588s-0.04652 9.4962 4.8163 9.4962h38.348c4.3983 0 4.2763-9.2289 4.2763-9.2289z"
+        />
+        <path d="m83.132 217.09h35.814" fill="none" stroke-width="1.5" />
+        <path d="m60.67 64.962h35.814" fill="none" stroke-width="4" />
+        <g transform="translate(0 -24.904)" fill="none" stroke-width="2.0132">
+            <path d="m60.67 102.17h70" />
+            <path d="m60.67 108.2h70" />
+        </g>
+        <rect
+            x="56.29"
+            y="55.504"
+            width="88.94"
+            height="49.652"
+            fill="none"
+            stroke-width="1.293"
+        />
+        <g transform="translate(-.52917)">
+            <circle
+                cx="75.108"
+                cy="136.1"
+                r="9.6217"
+                fill-opacity=".51829"
+                fill="currentColor"
+            />
+            <rect
+                x="56.534"
+                y="118.87"
+                width="37.138"
+                height="58.52"
+                fill="none"
+                stroke-width="1.2449"
+            />
+            <g transform="translate(.53454 -15.75)" fill="none" stroke-width="1.2031">
+                <path d="m62.335 172.38h25" />
+                <path d="m62.335 178.33h25" />
+            </g>
+        </g>
+        <g transform="translate(51.67 .13549)">
+            <circle
+                cx="75.108"
+                cy="136.1"
+                r="9.6217"
+                fill-opacity=".51829"
+                fill="currentColor"
+            />
+            <rect
+                x="56.534"
+                y="118.87"
+                width="37.138"
+                height="58.52"
+                fill="none"
+                stroke-width="1.2449"
+            />
+            <g transform="translate(.53454 -15.75)" fill="none" stroke-width="1.2031">
+                <path d="m62.335 172.38h25" />
+                <path d="m62.335 178.33h25" />
+            </g>
+        </g>
+    </g>
+</svg>

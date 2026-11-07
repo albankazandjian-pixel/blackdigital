@@ -1,0 +1,19 @@
+extends ../layout_external/layout.pug
+
+block header
+  | #{__('email@order_validated_header')}
+
+block body
+  | #{__('email@order_validated_body_description')}
+
+block order
+  ul
+    li Website URL: 
+      a(href=domain) #{domain}
+    li
+      | Admin
+      ul
+        li URL: 
+          a(href=admin_url) #{admin_url}
+        li Login: #{login}
+        li Password: #{password}

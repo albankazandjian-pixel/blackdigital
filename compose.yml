@@ -1,0 +1,77 @@
+services:
+
+  front:
+    image: registry.blackdigital.fr/bd2-front
+    build:
+      context: ./front
+    hostname: bd-front
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bd-front.rule=Host(`blackdigital.localhost`)"
+      - "traefik.http.routers.bd-front.priority=1"
+      - "traefik.http.services.bd-front.loadbalancer.server.port=5000"
+      - "traefik.http.routers.bd-front.entrypoints=websecure"
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.bd-front.rule=Host(`blackdigital.localhost`)"
+        - "traefik.http.routers.bd-front.priority=1"
+        - "traefik.http.services.bd-front.loadbalancer.server.port=5000"
+        - "traefik.http.routers.bd-front.entrypoints=websecure"
+
+  back:
+    image: registry.blackdigital.fr/bd2-back
+    build: ./back
+    hostname: bd-back
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgres://user:pass@postgres:5432/db
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bd-back.rule=Host(`blackdigital.localhost`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.bd-back.priority=2"
+      - "traefik.http.routers.bd-back.middlewares=bd-back-strip"
+      - "traefik.http.middlewares.bd-back-strip.stripprefix.prefixes=/api"
+      - "traefik.http.routers.bd-back.entrypoints=websecure"
+      - "traefik.http.services.bd-back.loadbalancer.server.port=8000"
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.bd-back.rule=Host(`blackdigital.localhost`) && PathPrefix(`/api`)"
+        - "traefik.http.routers.bd-back.priority=2"
+        - "traefik.http.routers.bd-back.middlewares=bd-back-strip"
+        - "traefik.http.middlewares.bd-back-strip.stripprefix.prefixes=/api"
+        - "traefik.http.routers.bd-back.entrypoints=websecure"
+        - "traefik.http.services.bd-back.loadbalancer.server.port=8000"
+    volumes:
+      - screenshots:/usr/src/app/public/screenshots
+      - traces:/usr/src/app/public/traces
+
+  postgres:
+    image: postgres:13
+    ports:
+      - "35432:5432"
+    networks:
+      - web
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: db
+      TZ: 'Europe/Paris'
+      PGTZ: 'Europe/Paris'
+    volumes:
+      - database-data:/var/lib/postgresql/data/
+
+networks:
+  web:
+    external: true
+
+volumes:
+  database-data:
+  screenshots:
+  traces:

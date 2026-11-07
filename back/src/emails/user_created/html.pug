@@ -1,0 +1,13 @@
+extends ../layout_external/layout.pug
+
+block header
+  | #{t('email@user_created_header')}
+
+block body
+  | #{t('email@user_created_body_description')}
+
+block order
+  ul
+    li
+      a(href='https://blackdigital.fr/en/login') https://blackdigital.fr/en/login
+    li Login: #{login}

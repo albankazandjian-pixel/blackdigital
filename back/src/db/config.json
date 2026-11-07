@@ -1,0 +1,26 @@
+{
+  "development": {
+    "username": "user",
+    "password": "pass",
+    "database": "blackdigital-dev",
+    "host": "postgres",
+    "dialect": "postgres",
+    "port": 5432
+  },
+  "test": {
+    "username": "user",
+    "password": "pass",
+    "database": "testdb",
+    "host": "localhost",
+    "dialect": "postgres",
+    "port": 35432
+  },
+  "production": {
+    "username": "user",
+    "password": "pass",
+    "database": "blackdigital",
+    "host": "postgres",
+    "dialect": "postgres",
+    "port": 5432
+  }
+}

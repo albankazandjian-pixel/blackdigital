@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "data": {
+    "matches": [
+      {
+        "status": "available",
+        "price": 0,
+        "domain": "testazeaz.blackdigital.fr",
+        "max_duration": 10,
+        "discount": false
+      },
+      {
+        "status": "available",
+        "price": 17.95,
+        "domain": "testazeaz.com",
+        "max_duration": 10,
+        "discount": false
+      },
+      {
+        "status": "available",
+        "price": 6,
+        "domain": "testazeaz.eu",
+        "max_duration": 1,
+        "discount": true,
+        "old_price": 15.95
+      },
+      {
+        "status": "available",
+        "price": 14.4,
+        "domain": "testazeaz.fr",
+        "max_duration": 10,
+        "discount": false
+      },
+      {
+        "status": "available",
+        "price": 40.79,
+        "domain": "testazeaz.io",
+        "max_duration": 1,
+        "discount": true,
+        "old_price": 58.8
+      },
+      {
+        "status": "available",
+        "price": 20.71,
+        "domain": "testazeaz.net",
+        "max_duration": 10,
+        "discount": false
+      },
+      {
+        "status": "available",
+        "price": 10.79,
+        "domain": "testazeaz.org",
+        "max_duration": 1,
+        "discount": true,
+        "old_price": 18.24
+      }
+    ]
+  }
+}

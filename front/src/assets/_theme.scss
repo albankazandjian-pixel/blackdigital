@@ -1,0 +1,80 @@
+@import 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap';
+
+strong {
+  font-weight: 700;
+}
+
+$distance: 300px;
+
+.checkbox {
+  cursor: pointer;
+}
+
+.animate {
+  &-slide {
+    &-left,
+    &-right,
+    &-top,
+    &-bottom {
+      opacity: 0;
+      transition: 1s all ease-in-out;
+    }
+    &-left {
+      transform: translate3d($distance, 0, 0);
+    }
+    &-right {
+      transform: translate3d(-$distance, 0, 0);
+    }
+    &-top {
+      transform: translate3d(0, $distance, 0);
+    }
+    &-bottom {
+      transform: translate3d(0, -$distance, 0);
+    }
+
+    &-left,
+    &-right,
+    &-top,
+    &-bottom {
+      &--active {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  &-fade {
+    opacity: 0;
+    transition: 1s all ease-in-out;
+
+    &--active {
+      opacity: 1;
+    }
+  }
+}
+
+a {
+  color: $scheme-invert;
+  cursor: pointer;
+  // text-decoration: none;
+  strong {
+    color: currentColor;
+  }
+
+  &:hover {
+    color: $scheme-invert-bis;
+  }
+}
+
+.button {
+  border: 1px solid grey;
+  @include box-shadow;
+  padding: 8px;
+  text-decoration: none;
+  line-height: 2.6rem;
+  background-color: $scheme-main-bis;
+}
+
+.link {
+  text-decoration: underline;
+}

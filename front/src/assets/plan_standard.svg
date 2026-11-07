@@ -1,0 +1,99 @@
+<svg
+    version="1.1"
+    viewBox="0 0 169.33 169.33"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="currentColor"
+>
+    <g transform="translate(-19.415 -27.554)">
+        <rect
+            x="21.587"
+            y="29.726"
+            width="164.99"
+            height="164.99"
+            ry="13.391"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-width="4"
+            style="paint-order: normal"
+        />
+        <path d="m20.902 66.283h166.42" fill="none" stroke-width="4" />
+        <circle
+            cx="40.037"
+            cy="49.338"
+            r="6.1652"
+            style="paint-order: normal"
+            fill="currentColor"
+        />
+        <g fill="none" stroke-linejoin="round">
+            <rect
+                x="33.993"
+                y="75.141"
+                width="138.39"
+                height="38.377"
+                rx="0"
+                ry="0"
+                stroke-width="1.5"
+                style="paint-order: normal"
+            />
+            <g stroke-width="1.3979">
+                <rect
+                    x="33.816"
+                    y="119.68"
+                    width="42.435"
+                    height="56.194"
+                    style="paint-order: normal"
+                />
+                <rect
+                    x="81.889"
+                    y="119.68"
+                    width="42.435"
+                    height="56.194"
+                    style="paint-order: normal"
+                />
+                <rect
+                    x="129.96"
+                    y="119.68"
+                    width="42.435"
+                    height="56.194"
+                    style="paint-order: normal"
+                />
+            </g>
+        </g>
+        <g fill-opacity=".5098" fill="currentColor">
+            <circle cx="54.63" cy="137.23" r="10.477" style="paint-order: normal" />
+            <circle cx="102.71" cy="137.23" r="10.477" style="paint-order: normal" />
+            <circle cx="150.79" cy="137.23" r="10.477" style="paint-order: normal" />
+        </g>
+        <g fill="none">
+            <path d="m39.476 83.345h37.792" stroke-width="1.7" />
+            <path d="m39.476 91.577h63.5" stroke-width="1.49" />
+            <path d="m39.476 95.575h63.5" stroke-width="1.4987" />
+        </g>
+        <g transform="translate(0 -4.8285e-6)" fill="none">
+            <path d="m41.215 157.44h26.458" stroke-width="1.0172" />
+            <path d="m41.215 161.91h26.458" stroke-width="1.0232" />
+        </g>
+        <g transform="translate(48.923 -4.8285e-6)" fill="none">
+            <path d="m41.215 157.44h26.458" stroke-width="1.0172" />
+            <path d="m41.215 161.91h26.458" stroke-width="1.0232" />
+        </g>
+        <g transform="translate(97.846 -4.8285e-6)" fill="none">
+            <path d="m41.215 157.44h26.458" stroke-width="1.0172" />
+            <path d="m41.215 161.91h26.458" stroke-width="1.0232" />
+        </g>
+        <circle
+            cx="59.473"
+            cy="49.338"
+            r="6.1652"
+            style="paint-order: normal"
+            fill="currentColor"
+        />
+        <circle
+            cx="78.909"
+            cy="49.338"
+            r="6.1652"
+            style="paint-order: normal"
+            fill="currentColor"
+        />
+    </g>
+</svg>
