@@ -75,7 +75,7 @@ export const submit = async (
 
 export const webhook = async ({ body, headers }: Request, res: Response) => {
   const sig = headers['stripe-signature'] as string | Buffer | string[]
-  const endpointSecret = 'whsec_Zs1KO41WyJAl7eZC14Rv3h8AVtlwSMLU'
+  const endpointSecret = process.env.STRIPE_SECRET as string
 
   let event: Stripe.Event | null = null
 
